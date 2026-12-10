@@ -1,0 +1,359 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Obsidian & Signal Amber Color Tokens -->
+    <Color x:Key="BgChassisColor">#0D0F13</Color>
+    <Color x:Key="BgDeckColor">#14171F</Color>
+    <Color x:Key="BgScreenColor">#080A0D</Color>
+    <Color x:Key="BorderSubtleColor">#242936</Color>
+    <Color x:Key="BorderBevelColor">#323848</Color>
+
+    <Color x:Key="KeyNumBgColor">#20242E</Color>
+    <Color x:Key="KeyNumHoverColor">#2A303D</Color>
+    <Color x:Key="KeyNumPressColor">#171A22</Color>
+
+    <Color x:Key="KeyOpBgColor">#18202C</Color>
+    <Color x:Key="KeyOpHoverColor">#212C3D</Color>
+    <Color x:Key="KeyOpPressColor">#121821</Color>
+
+    <Color x:Key="KeySciBgColor">#171923</Color>
+    <Color x:Key="KeySciHoverColor">#212433</Color>
+    <Color x:Key="KeySciPressColor">#11131B</Color>
+
+    <Color x:Key="KeyDangerBgColor">#2B141A</Color>
+    <Color x:Key="KeyDangerHoverColor">#3B1B23</Color>
+    <Color x:Key="KeyDangerPressColor">#200E13</Color>
+
+    <Color x:Key="AccentAmberColor">#FF6B1A</Color>
+    <Color x:Key="AccentAmberHoverColor">#FF823D</Color>
+    <Color x:Key="AccentAmberPressColor">#DC540B</Color>
+
+    <Color x:Key="AccentCyanColor">#38BDF8</Color>
+    <Color x:Key="AccentMintColor">#34D399</Color>
+    <Color x:Key="AccentVioletColor">#A78BFA</Color>
+    <Color x:Key="AccentRoseColor">#FB7185</Color>
+
+    <SolidColorBrush x:Key="BgChassisBrush" Color="{StaticResource BgChassisColor}" />
+    <SolidColorBrush x:Key="BgDeckBrush" Color="{StaticResource BgDeckColor}" />
+    <SolidColorBrush x:Key="BgScreenBrush" Color="{StaticResource BgScreenColor}" />
+    <SolidColorBrush x:Key="BorderSubtleBrush" Color="{StaticResource BorderSubtleColor}" />
+    <SolidColorBrush x:Key="BorderBevelBrush" Color="{StaticResource BorderBevelColor}" />
+
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F8FAFC" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#94A3B8" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#64748B" />
+    <SolidColorBrush x:Key="AccentAmberBrush" Color="{StaticResource AccentAmberColor}" />
+    <SolidColorBrush x:Key="AccentCyanBrush" Color="{StaticResource AccentCyanColor}" />
+    <SolidColorBrush x:Key="AccentMintBrush" Color="{StaticResource AccentMintColor}" />
+    <SolidColorBrush x:Key="AccentVioletBrush" Color="{StaticResource AccentVioletColor}" />
+    <SolidColorBrush x:Key="AccentRoseBrush" Color="{StaticResource AccentRoseColor}" />
+
+    <!-- Base Tactile Keycap Style -->
+    <Style x:Key="TactileKeyBase" TargetType="Button">
+        <Setter Property="Foreground" Value="#F8FAFC" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <SolidColorBrush Color="{StaticResource KeyNumBgColor}" />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBevelBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, Segoe UI" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="4" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <!-- Recessed Shadow Lip -->
+                        <Border CornerRadius="5"
+                                Background="#07080B"
+                                Margin="0,2,0,0" />
+                        <!-- Keycap Body -->
+                        <Border x:Name="CapBorder"
+                                CornerRadius="5"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Margin="0,0,0,2">
+                            <Grid>
+                                <!-- Subtle Top Bevel Highlight -->
+                                <Border VerticalAlignment="Top"
+                                        Height="1"
+                                        Margin="2,0,2,0"
+                                        Background="#26FFFFFF"
+                                        CornerRadius="1" />
+                                <ContentPresenter HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
+                                                  RecognizesAccessKey="False" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="CapBorder" Property="Opacity" Value="0.94" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="CapBorder" Property="Margin" Value="0,2,0,0" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Number Keycap -->
+    <Style x:Key="NumKeyStyle" TargetType="Button" BasedOn="{StaticResource TactileKeyBase}">
+        <Setter Property="Background">
+            <Setter.Value>
+                <SolidColorBrush Color="{StaticResource KeyNumBgColor}" />
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <SolidColorBrush Color="{StaticResource KeyNumHoverColor}" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <SolidColorBrush Color="{StaticResource KeyNumPressColor}" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Operator Keycap -->
+    <Style x:Key="OpKeyStyle" TargetType="Button" BasedOn="{StaticResource TactileKeyBase}">
+        <Setter Property="Foreground" Value="{StaticResource AccentCyanBrush}" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <SolidColorBrush Color="{StaticResource KeyOpBgColor}" />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="BorderBrush" Value="#253447" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <SolidColorBrush Color="{StaticResource KeyOpHoverColor}" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="BorderBrush" Value="{StaticResource AccentCyanBrush}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <SolidColorBrush Color="{StaticResource KeyOpPressColor}" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Scientific Keycap -->
+    <Style x:Key="SciKeyStyle" TargetType="Button" BasedOn="{StaticResource TactileKeyBase}">
+        <Setter Property="Foreground" Value="{StaticResource AccentVioletBrush}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Margin" Value="3" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <SolidColorBrush Color="{StaticResource KeySciBgColor}" />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="BorderBrush" Value="#25293A" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <SolidColorBrush Color="{StaticResource KeySciHoverColor}" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="BorderBrush" Value="{StaticResource AccentVioletBrush}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <SolidColorBrush Color="{StaticResource KeySciPressColor}" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Clear / Backspace Keycap -->
+    <Style x:Key="DangerKeyStyle" TargetType="Button" BasedOn="{StaticResource TactileKeyBase}">
+        <Setter Property="Foreground" Value="{StaticResource AccentRoseBrush}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <SolidColorBrush Color="{StaticResource KeyDangerBgColor}" />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="BorderBrush" Value="#4D1E29" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <SolidColorBrush Color="{StaticResource KeyDangerHoverColor}" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="BorderBrush" Value="{StaticResource AccentRoseBrush}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <SolidColorBrush Color="{StaticResource KeyDangerPressColor}" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Signal Amber Equals Keycap -->
+    <Style x:Key="EqualsKeyStyle" TargetType="Button" BasedOn="{StaticResource TactileKeyBase}">
+        <Setter Property="Foreground" Value="#0A0C0F" />
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <SolidColorBrush Color="{StaticResource AccentAmberColor}" />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="BorderBrush" Value="#FF955C" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <SolidColorBrush Color="{StaticResource AccentAmberHoverColor}" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <SolidColorBrush Color="{StaticResource AccentAmberPressColor}" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Micro Utility Button (Memory / Parentheses) -->
+    <Style x:Key="MicroKeyStyle" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+        <Setter Property="Background" Value="#141821" />
+        <Setter Property="BorderBrush" Value="#252B38" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, Segoe UI" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="3,2" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Root"
+                            CornerRadius="4"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="#1E2433" />
+                            <Setter TargetName="Root" Property="BorderBrush" Value="#3E475C" />
+                            <Setter Property="Foreground" Value="#F8FAFC" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="#10131A" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Header Pill Toggle Button -->
+    <Style x:Key="HeaderToggleStyle" TargetType="ToggleButton">
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+        <Setter Property="Background" Value="#161A23" />
+        <Setter Property="BorderBrush" Value="#282F3E" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, Segoe UI" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Padding" Value="10,4" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Root"
+                            CornerRadius="4"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="#1E2432" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="#261A14" />
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource AccentAmberBrush}" />
+                            <Setter Property="Foreground" Value="{StaticResource AccentAmberBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Header Action Button -->
+    <Style x:Key="ChromeButtonStyle" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Width" Value="30" />
+        <Setter Property="Height" Value="26" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Root"
+                            CornerRadius="4"
+                            Background="{TemplateBinding Background}">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="#222734" />
+                            <Setter Property="Foreground" Value="#F8FAFC" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

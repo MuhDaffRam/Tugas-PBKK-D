@@ -1,0 +1,14 @@
+C:\Users\LeleHitam\.gemini\antigravity\scratch\kalkulator-studio\KalkulatorStudio.Tests\bin\Debug\net10.0\KalkulatorStudio.Tests.exe
+C:\Users\LeleHitam\.gemini\antigravity\scratch\kalkulator-studio\KalkulatorStudio.Tests\bin\Debug\net10.0\KalkulatorStudio.Tests.deps.json
+C:\Users\LeleHitam\.gemini\antigravity\scratch\kalkulator-studio\KalkulatorStudio.Tests\bin\Debug\net10.0\KalkulatorStudio.Tests.runtimeconfig.json
+C:\Users\LeleHitam\.gemini\antigravity\scratch\kalkulator-studio\KalkulatorStudio.Tests\bin\Debug\net10.0\KalkulatorStudio.Tests.dll
+C:\Users\LeleHitam\.gemini\antigravity\scratch\kalkulator-studio\KalkulatorStudio.Tests\bin\Debug\net10.0\KalkulatorStudio.Tests.pdb
+C:\Users\LeleHitam\.gemini\antigravity\scratch\kalkulator-studio\KalkulatorStudio.Tests\obj\Debug\net10.0\KalkulatorStudio.Tests.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\LeleHitam\.gemini\antigravity\scratch\kalkulator-studio\KalkulatorStudio.Tests\obj\Debug\net10.0\KalkulatorStudio.Tests.AssemblyInfoInputs.cache
+C:\Users\LeleHitam\.gemini\antigravity\scratch\kalkulator-studio\KalkulatorStudio.Tests\obj\Debug\net10.0\KalkulatorStudio.Tests.AssemblyInfo.cs
+C:\Users\LeleHitam\.gemini\antigravity\scratch\kalkulator-studio\KalkulatorStudio.Tests\obj\Debug\net10.0\KalkulatorStudio.Tests.csproj.CoreCompileInputs.cache
+C:\Users\LeleHitam\.gemini\antigravity\scratch\kalkulator-studio\KalkulatorStudio.Tests\obj\Debug\net10.0\KalkulatorStudio.Tests.dll
+C:\Users\LeleHitam\.gemini\antigravity\scratch\kalkulator-studio\KalkulatorStudio.Tests\obj\Debug\net10.0\refint\KalkulatorStudio.Tests.dll
+C:\Users\LeleHitam\.gemini\antigravity\scratch\kalkulator-studio\KalkulatorStudio.Tests\obj\Debug\net10.0\KalkulatorStudio.Tests.pdb
+C:\Users\LeleHitam\.gemini\antigravity\scratch\kalkulator-studio\KalkulatorStudio.Tests\obj\Debug\net10.0\KalkulatorStudio.Tests.genruntimeconfig.cache
+C:\Users\LeleHitam\.gemini\antigravity\scratch\kalkulator-studio\KalkulatorStudio.Tests\obj\Debug\net10.0\ref\KalkulatorStudio.Tests.dll
