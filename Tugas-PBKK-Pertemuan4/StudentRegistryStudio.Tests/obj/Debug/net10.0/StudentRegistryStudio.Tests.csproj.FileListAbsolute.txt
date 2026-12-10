@@ -1,0 +1,14 @@
+C:\Users\LeleHitam\.gemini\antigravity\scratch\registrasi-mahasiswa\StudentRegistryStudio.Tests\bin\Debug\net10.0\StudentRegistryStudio.Tests.exe
+C:\Users\LeleHitam\.gemini\antigravity\scratch\registrasi-mahasiswa\StudentRegistryStudio.Tests\bin\Debug\net10.0\StudentRegistryStudio.Tests.deps.json
+C:\Users\LeleHitam\.gemini\antigravity\scratch\registrasi-mahasiswa\StudentRegistryStudio.Tests\bin\Debug\net10.0\StudentRegistryStudio.Tests.runtimeconfig.json
+C:\Users\LeleHitam\.gemini\antigravity\scratch\registrasi-mahasiswa\StudentRegistryStudio.Tests\bin\Debug\net10.0\StudentRegistryStudio.Tests.dll
+C:\Users\LeleHitam\.gemini\antigravity\scratch\registrasi-mahasiswa\StudentRegistryStudio.Tests\bin\Debug\net10.0\StudentRegistryStudio.Tests.pdb
+C:\Users\LeleHitam\.gemini\antigravity\scratch\registrasi-mahasiswa\StudentRegistryStudio.Tests\obj\Debug\net10.0\StudentRegistryStudio.Tests.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\LeleHitam\.gemini\antigravity\scratch\registrasi-mahasiswa\StudentRegistryStudio.Tests\obj\Debug\net10.0\StudentRegistryStudio.Tests.AssemblyInfoInputs.cache
+C:\Users\LeleHitam\.gemini\antigravity\scratch\registrasi-mahasiswa\StudentRegistryStudio.Tests\obj\Debug\net10.0\StudentRegistryStudio.Tests.AssemblyInfo.cs
+C:\Users\LeleHitam\.gemini\antigravity\scratch\registrasi-mahasiswa\StudentRegistryStudio.Tests\obj\Debug\net10.0\StudentRegistryStudio.Tests.csproj.CoreCompileInputs.cache
+C:\Users\LeleHitam\.gemini\antigravity\scratch\registrasi-mahasiswa\StudentRegistryStudio.Tests\obj\Debug\net10.0\StudentRegistryStudio.Tests.dll
+C:\Users\LeleHitam\.gemini\antigravity\scratch\registrasi-mahasiswa\StudentRegistryStudio.Tests\obj\Debug\net10.0\refint\StudentRegistryStudio.Tests.dll
+C:\Users\LeleHitam\.gemini\antigravity\scratch\registrasi-mahasiswa\StudentRegistryStudio.Tests\obj\Debug\net10.0\StudentRegistryStudio.Tests.pdb
+C:\Users\LeleHitam\.gemini\antigravity\scratch\registrasi-mahasiswa\StudentRegistryStudio.Tests\obj\Debug\net10.0\StudentRegistryStudio.Tests.genruntimeconfig.cache
+C:\Users\LeleHitam\.gemini\antigravity\scratch\registrasi-mahasiswa\StudentRegistryStudio.Tests\obj\Debug\net10.0\ref\StudentRegistryStudio.Tests.dll
