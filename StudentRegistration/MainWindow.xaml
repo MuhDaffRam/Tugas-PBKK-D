@@ -1,0 +1,294 @@
+<Window x:Class="StudentRegistration.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Registrasi Mahasiswa"
+        Width="1240" Height="780" MinWidth="1000" MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource PageBrush}"
+        FontFamily="Segoe UI">
+
+    <Grid Margin="32,26,32,26">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ================= HEADER ================= -->
+        <Grid Grid.Row="0" Margin="0,0,0,22">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+                <TextBlock Text="Registrasi Mahasiswa" FontSize="30" FontWeight="Bold"
+                           Foreground="{StaticResource InkBrush}"/>
+                <TextBlock Text="Daftarkan, cari, dan kelola data mahasiswa dalam satu layar."
+                           FontSize="14" Foreground="{StaticResource MutedBrush}" Margin="0,4,0,0"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource LineBrush}"
+                        BorderThickness="1.5" CornerRadius="12" Padding="18,10" Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="Total" FontSize="11" Foreground="{StaticResource MutedBrush}"/>
+                        <TextBlock Text="{Binding TotalStudents}" FontSize="22" FontWeight="Bold"
+                                   Foreground="{StaticResource PrimaryBrush}"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource LineBrush}"
+                        BorderThickness="1.5" CornerRadius="12" Padding="18,10" Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="Laki-laki" FontSize="11" Foreground="{StaticResource MutedBrush}"/>
+                        <TextBlock Text="{Binding TotalMale}" FontSize="22" FontWeight="Bold"
+                                   Foreground="{StaticResource InkBrush}"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource LineBrush}"
+                        BorderThickness="1.5" CornerRadius="12" Padding="18,10">
+                    <StackPanel>
+                        <TextBlock Text="Perempuan" FontSize="11" Foreground="{StaticResource MutedBrush}"/>
+                        <TextBlock Text="{Binding TotalFemale}" FontSize="22" FontWeight="Bold"
+                                   Foreground="{StaticResource InkBrush}"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <!-- ================= BODY ================= -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="28"/>
+                <ColumnDefinition Width="400"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ===== KIRI: statistik jurusan, pencarian, daftar kartu ===== -->
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Statistik jurusan sebagai bar persentase -->
+                <ItemsControl Grid.Row="0" ItemsSource="{Binding MajorStats}" Margin="0,0,0,18">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Rows="1"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{StaticResource SurfaceBrush}"
+                                    BorderBrush="{StaticResource LineBrush}" BorderThickness="1.5"
+                                    CornerRadius="12" Padding="12,10" Margin="0,0,8,0">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Name}" FontSize="11" TextWrapping="Wrap"
+                                               MinHeight="30" Foreground="{StaticResource MutedBrush}"/>
+                                    <TextBlock Text="{Binding Count}" FontSize="20" FontWeight="Bold"
+                                               Foreground="{StaticResource InkBrush}" Margin="0,2,0,6"/>
+                                    <ProgressBar Style="{StaticResource ThinBar}" Value="{Binding Percent, Mode=OneWay}"/>
+                                    <TextBlock Text="{Binding Percent, StringFormat={}{0:0}%}" FontSize="10"
+                                               Foreground="{StaticResource MutedBrush}" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- Pencarian -->
+                <Grid Grid.Row="1" Margin="0,0,0,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid>
+                        <TextBox x:Name="SearchBox" Style="{StaticResource FieldTextBox}"
+                                 Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                 FontSize="15" Padding="14,11"/>
+                        <TextBlock IsHitTestVisible="False" Text="Cari nama, NIM, jurusan, atau email..."
+                                   VerticalAlignment="Center" Margin="16,0,0,0" FontSize="15"
+                                   Foreground="#A5A8B8">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                    <TextBlock Grid.Column="1" Text="{Binding ResultInfo}" VerticalAlignment="Center"
+                               Margin="16,0,0,0" FontSize="12" Foreground="{StaticResource MutedBrush}"/>
+                </Grid>
+
+                <!-- Daftar mahasiswa sebagai kartu -->
+                <ListBox Grid.Row="2" ItemsSource="{Binding StudentsView}"
+                         SelectedItem="{Binding SelectedStudent, Mode=TwoWay}"
+                         ItemContainerStyle="{StaticResource StudentCardItem}"
+                         Background="Transparent" BorderThickness="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Avatar inisial -->
+                                <Border Width="48" Height="48" CornerRadius="24" Margin="0,0,16,0"
+                                        Background="{StaticResource WarningSoftBrush}">
+                                    <TextBlock Text="{Binding Initials}" FontSize="17" FontWeight="Bold"
+                                               Foreground="{StaticResource WarningBrush}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Nama}" FontSize="16" FontWeight="SemiBold"
+                                               Foreground="{StaticResource InkBrush}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding Email}" FontSize="12.5"
+                                               Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0"
+                                               TextTrimming="CharacterEllipsis"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding NIM}" FontSize="13" FontWeight="SemiBold"
+                                               Foreground="{StaticResource PrimaryBrush}" HorizontalAlignment="Right"/>
+                                    <Border Background="{StaticResource PrimarySoftBrush}" CornerRadius="8"
+                                            Padding="8,3" Margin="0,6,0,0" HorizontalAlignment="Right">
+                                        <TextBlock Text="{Binding Jurusan}" FontSize="11.5"
+                                                   Foreground="{StaticResource PrimaryBrush}"/>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <!-- Keadaan kosong -->
+                <TextBlock Grid.Row="2" Text="Belum ada mahasiswa yang cocok.&#x0A;Daftarkan lewat formulir di sebelah kanan."
+                           TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           FontSize="14" Foreground="{StaticResource MutedBrush}" IsHitTestVisible="False">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding VisibleCount}" Value="0">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Grid>
+
+            <!-- ===== KANAN: formulir pendaftaran ===== -->
+            <Border Grid.Column="2" Background="{StaticResource SurfaceBrush}"
+                    BorderBrush="{StaticResource LineBrush}" BorderThickness="1.5" CornerRadius="18">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="26,24">
+                    <StackPanel>
+                        <TextBlock Text="{Binding FormTitle}" FontSize="20" FontWeight="Bold"
+                                   Foreground="{StaticResource InkBrush}"/>
+                        <TextBlock Text="{Binding FormHint}" FontSize="12.5" TextWrapping="Wrap"
+                                   Foreground="{StaticResource MutedBrush}" Margin="0,4,0,4"/>
+
+                        <!-- Banner notifikasi -->
+                        <Border CornerRadius="10" Padding="14,10" Margin="0,12,0,0"
+                                Visibility="{Binding HasNotice, Converter={StaticResource BoolToVisibility}}">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Background" Value="{StaticResource PrimarySoftBrush}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding NoticeKind}" Value="success">
+                                            <Setter Property="Background" Value="{StaticResource SuccessSoftBrush}"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding NoticeKind}" Value="warning">
+                                            <Setter Property="Background" Value="{StaticResource WarningSoftBrush}"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding NoticeKind}" Value="error">
+                                            <Setter Property="Background" Value="{StaticResource DangerSoftBrush}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <StackPanel>
+                                <TextBlock Text="{Binding NoticeTitle}" FontWeight="SemiBold" FontSize="13.5">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding NoticeKind}" Value="success">
+                                                    <Setter Property="Foreground" Value="{StaticResource SuccessBrush}"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding NoticeKind}" Value="warning">
+                                                    <Setter Property="Foreground" Value="{StaticResource WarningBrush}"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding NoticeKind}" Value="error">
+                                                    <Setter Property="Foreground" Value="{StaticResource DangerBrush}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <TextBlock Text="{Binding NoticeMessage}" FontSize="12.5" TextWrapping="Wrap"
+                                           Foreground="{StaticResource InkBrush}" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="NIM" Style="{StaticResource FieldLabel}"/>
+                        <TextBox Style="{StaticResource FieldTextBox}" MaxLength="20"
+                                 Text="{Binding Nim, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <TextBlock Text="Nama lengkap" Style="{StaticResource FieldLabel}"/>
+                        <TextBox Style="{StaticResource FieldTextBox}" MaxLength="100"
+                                 Text="{Binding Nama, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <TextBlock Text="Jurusan" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox Style="{StaticResource FieldComboBox}"
+                                  ItemsSource="{Binding Majors}"
+                                  SelectedItem="{Binding Jurusan, Mode=TwoWay}"/>
+
+                        <TextBlock Text="Jenis kelamin" Style="{StaticResource FieldLabel}"/>
+                        <UniformGrid Columns="2">
+                            <RadioButton GroupName="GenderGroup" Content="Laki-laki" Margin="0,0,6,0"
+                                         Style="{StaticResource PillRadio}"
+                                         IsChecked="{Binding Gender, Mode=TwoWay,
+                                                     Converter={StaticResource StringEquals},
+                                                     ConverterParameter=Laki-laki}"/>
+                            <RadioButton GroupName="GenderGroup" Content="Perempuan" Margin="6,0,0,0"
+                                         Style="{StaticResource PillRadio}"
+                                         IsChecked="{Binding Gender, Mode=TwoWay,
+                                                     Converter={StaticResource StringEquals},
+                                                     ConverterParameter=Perempuan}"/>
+                        </UniformGrid>
+
+                        <TextBlock Text="Alamat email" Style="{StaticResource FieldLabel}"/>
+                        <TextBox Style="{StaticResource FieldTextBox}" MaxLength="100"
+                                 Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <Button Content="{Binding SaveButtonText}" Command="{Binding SaveCommand}"
+                                Style="{StaticResource PrimaryButton}" Margin="0,26,0,10"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button Grid.Column="0" Content="{Binding ResetButtonText}"
+                                    Command="{Binding ResetCommand}" Style="{StaticResource GhostButton}"/>
+                            <Button Grid.Column="2" Content="Hapus" Command="{Binding DeleteCommand}"
+                                    Style="{StaticResource DangerButton}"/>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
