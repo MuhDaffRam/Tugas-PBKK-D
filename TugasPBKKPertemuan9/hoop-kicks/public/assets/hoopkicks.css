@@ -1,0 +1,44 @@
+:root {
+    --hk-chalk: #f5f4ef;
+    --hk-black: #0d0d0f;
+    --hk-vermilion: #ff4500;
+    --hk-acid: #d9ff00;
+}
+
+body {
+    background-color: var(--hk-chalk);
+    color: var(--hk-black);
+    font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+}
+
+.hk-nav {
+    background-color: var(--hk-black);
+    border-bottom: 2px solid var(--hk-vermilion);
+}
+
+.hk-card {
+    background: #fff;
+    border: 1.5px solid var(--hk-black);
+    border-radius: 0;
+}
+
+.hk-btn {
+    background-color: var(--hk-black);
+    color: #fff;
+    border-radius: 0;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.hk-btn:hover {
+    background-color: var(--hk-vermilion);
+    color: #fff;
+}
+
+.hk-btn-accent {
+    background-color: var(--hk-vermilion);
+    color: #fff;
+    border-radius: 0;
+    font-weight: 700;
+}
