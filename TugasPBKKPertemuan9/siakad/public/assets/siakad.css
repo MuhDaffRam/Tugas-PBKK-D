@@ -1,0 +1,42 @@
+:root {
+    --sk-navy: #0b192c;
+    --sk-indigo: #1d4ed8;
+    --sk-gold: #f59e0b;
+    --sk-bg: #f1f5f9;
+}
+
+body {
+    background-color: var(--sk-bg);
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+}
+
+.sk-sidebar {
+    min-height: 100vh;
+    background-color: var(--sk-navy);
+    color: #fff;
+}
+
+.sk-sidebar a {
+    color: #cbd5e1;
+    text-decoration: none;
+    display: block;
+    padding: 0.65rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 0.25rem;
+}
+
+.sk-sidebar a:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+
+.sk-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+@media print {
+    .no-print { display: none !important; }
+    body { background: #fff; }
+}
