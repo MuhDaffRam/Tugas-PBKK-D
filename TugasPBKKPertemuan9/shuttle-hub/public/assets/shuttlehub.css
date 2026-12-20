@@ -1,0 +1,64 @@
+:root {
+    --sh-bg: #0b1412;
+    --sh-surface: #12211e;
+    --sh-border: #1e3732;
+    --sh-lime: #c6f135;
+    --sh-emerald: #10b981;
+    --sh-text: #f3f7f6;
+    --sh-muted: #93aba5;
+}
+
+body {
+    background-color: var(--sh-bg);
+    color: var(--sh-text);
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+}
+
+.sh-navbar {
+    background: rgba(11, 20, 18, 0.92);
+    border-bottom: 1px solid var(--sh-border);
+    backdrop-filter: blur(10px);
+}
+
+.sh-brand {
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--sh-lime) !important;
+}
+
+.sh-card {
+    background-color: var(--sh-surface);
+    border: 1px solid var(--sh-border);
+    border-radius: 12px;
+}
+
+.sh-btn-lime {
+    background-color: var(--sh-lime);
+    color: #091512;
+    font-weight: 700;
+    border: none;
+}
+
+.sh-btn-lime:hover {
+    background-color: #d6fb53;
+    color: #091512;
+}
+
+.form-control, .form-select {
+    background-color: #0a1210;
+    border-color: var(--sh-border);
+    color: var(--sh-text);
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #0a1210;
+    border-color: var(--sh-lime);
+    color: var(--sh-text);
+    box-shadow: 0 0 0 0.2rem rgba(198, 241, 53, 0.18);
+}
+
+.table-dark-sh {
+    --bs-table-bg: #12211e;
+    --bs-table-border-color: #1e3732;
+    --bs-table-color: #f3f7f6;
+}
